@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Billbook · Invoice studio</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <header>
+      <b class="brand"><i>▤</i> Billbook</b
+      ><span class="divider">/</span> Workspace
+      <span class="right">S K Paint Contractor <b class="avatar">SK</b></span>
+    </header>
+    <main>
+      <div class="invoice-content">
+      <small>WORKSPACE &nbsp; / &nbsp; INVOICES</small>
+      <div class="title">
+        <div>
+          <h1>Invoice studio</h1>
+          <p>Edit your bill and review the live invoice.</p>
+        </div>
+      </div>
+      <div class="layout">
+        <section class="editor">
+          <h2>Invoice details</h2>
+          <div class="fields">
+            <label for="serial">Invoice serial number<span class="invoice-number"><span id="period"></span><input autocomplete="off" id="serial" inputmode="numeric" pattern="0*[1-9][0-9]*" required title="Enter a positive serial number using digits only"></span></label
+            ><label
+              >Invoice date<input autocomplete="off" required type="date" id="date"
+            /></label>
+          </div>
+          <input autocomplete="off" type="hidden" id="num">
+          <button id="next">Start next invoice</button>
+          <h2>Customer details</h2>
+          <label
+            >Customer name<input
+              id="customer"
+              /></label
+          ><label
+            >Billing address<textarea autocomplete="off" id="address"></textarea
+            ></label
+          ><label
+            >Customer GSTIN<input autocomplete="off" id="gstin" /></label
+          ><label>Billing state code<input autocomplete="off" id="state" maxlength="2" pattern="[0-9]{2}"></label><label class="check"
+            ><input autocomplete="off" type="checkbox" id="same" /> Shipping address
+            matches billing</label
+          ><label hidden id="shipLabel"
+            >Shipping address<textarea autocomplete="off" id="ship"></textarea>
+          </label>
+          <label hidden id="shipStateLabel">Shipping state code<input autocomplete="off" id="shipState" maxlength="2" pattern="[0-9]{2}"></label>
+          <h2>Work details</h2>
+          <div id="items"></div>
+          <button id="add">+ Add work item</button>
+          <h2>Tax settings</h2>
+          <div class="fields"><label>CGST (%)<input autocomplete="off" id="CGST" type="number" min="0" max="100" step="any"></label><label>SGST (%)<input autocomplete="off" id="SGST" type="number" min="0" max="100" step="any"></label><label>IGST (%)<input autocomplete="off" id="IGST" type="number" min="0" max="100" step="any"></label></div>
+          <div id="conflict" role="alert" hidden>IGST is entered alongside CGST or SGST. Which rates do you want to use?
+            <button id="clearIGST">Clear IGST</button><button id="clearLocal">Clear CGST and SGST</button>
+          </div>
+        </section>
+        <section class="preview">
+          <div class="previewhead">
+            <b>Invoice preview</b><span>● &nbsp; Live preview</span>
+          </div>
+          <article id="paper"></article>
+        </section>
+      </div>
+      </div>
+      <div class="actions" role="group" aria-label="Invoice actions">
+        <button type="button" id="share"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></svg>Share</button>
+        <button type="button" id="print"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3"/><path d="M7 14h10v7H7z"/></svg>Print</button>
+        <button type="button" id="download" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Download PDF</button>
+      </div>
+      <p id="shareHint" role="status" hidden></p>
+    </main>
+    
+    <script src="pdf.js"></script><script src="app.js"></script>
+  </body>
+</html>
